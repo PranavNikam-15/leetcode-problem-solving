@@ -14,25 +14,58 @@
  * }
  */
 
-
-
 class Solution {
+
+    int count = 0;
+    int answer = 0;
+
     public int kthSmallest(TreeNode root, int k) {
 
-        List<Integer> list = new ArrayList<>();
-        inorder(root, list);
-
-        return list.get(k - 1);
+        inorder(root, k);
+        return answer;
     }
 
-    public void inorder(TreeNode root, List<Integer> list) {
+    public void inorder(TreeNode root, int k) {
 
         if(root == null) {
             return;
         }
 
-        inorder(root.left, list);
-        list.add(root.val);
-        inorder(root.right, list);
+        inorder(root.left, k);
+        count++;
+
+        if(count == k) {
+            answer = root.val;
+            return;
+        }
+
+        inorder(root.right, k);
     }
 }
+ 
+
+
+/*
+
+    class Solution {
+        public int kthSmallest(TreeNode root, int k) {
+
+            List<Integer> list = new ArrayList<>();
+            inorder(root, list);
+
+            return list.get(k - 1);
+        }
+
+        public void inorder(TreeNode root, List<Integer> list) {
+
+            if(root == null) {
+                return;
+            }
+
+            inorder(root.left, list);
+            list.add(root.val);
+            inorder(root.right, list);
+        }
+    }
+
+*/
